@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#093d2f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="فرسان الفجر" />
+  <title>حملة فرسان الفجر — بوابة المشرفين</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%230f5c47'/><path d='M44 35A16 16 0 1 1 26 17a12 12 0 0 0 18 18z' fill='%23f5d27a'/></svg>" />
+  <style>
+
+:root {
+  --bg: #f3f7f5;
+  --surface: #ffffff;
+  --surface-2: #edf4f0;
+  --primary: #0f5c47;
+  --primary-dark: #093d2f;
+  --primary-light: #e5f3ee;
+  --gold: #c8962e;
+  --gold-light: #fbf3df;
+  --danger: #c0392b;
+  --danger-light: #fdecea;
+  --info: #1e6fa8;
+  --info-light: #e8f3fb;
+  --text: #172620;
+  --muted: #5a6d65;
+  --border: #d7e4dd;
+  --shadow: 0 6px 20px rgba(15, 92, 71, 0.08);
+  --radius: 14px;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0; direction: rtl;
+  font-family: "Tajawal", "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.55;
+  min-height: 100vh;
+}
+button, input, select, textarea { font-family: inherit; font-size: 15px; }
+button { cursor: pointer; border: none; transition: transform .12s ease, opacity .15s ease, background .15s ease; }
+button:active { transform: scale(0.98); }
+button:disabled { opacity: .55; cursor: not-allowed; }
+.hidden { display: none !important; }
+
+/* Login Screen */
+.login-wrap {
+  min-height: 100vh; display: flex; flex-direction: column;
+  justify-content: center; align-items: center; padding: 20px 16px 70px;
+  background: radial-gradient(circle at top right, #147459 0%, #0a3c2e 55%, #06251c 100%);
+}
+.login-card {
+  width: 100%; max-width: 430px; background: var(--surface);
+  border-radius: 22px; padding: 26px 22px; box-shadow: 0 18px 45px rgba(0,0,0,.28);
+}
+.brand-badge {
+  width: 68px; height: 68px; margin: 0 auto 12px; border-radius: 20px;
+  background: linear-gradient(135deg, var(--primary), #188264);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 20px rgba(15,92,71,.35);
+}
+.login-title { text-align: center; margin: 0; font-size: 22px; color: var(--primary-dark); font-weight: 800; }
+.login-sub { text-align: center; margin: 4px 0 20px; font-size: 13.5px; color: var(--muted); }
+
+/* Form controls */
+.field { margin-bottom: 14px; }
+.field label { display: block; font-size: 13px; font-weight: 700; color: var(--primary-dark); margin-bottom: 5px; }
+.input, select.input, textarea.input {
+  width: 100%; padding: 11px 13px; border: 1.5px solid var(--border);
+  border-radius: 11px; background: #fff; color: var(--text); outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+.input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15,92,71,.12); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  padding: 11px 16px; border-radius: 11px; font-weight: 700; font-size: 14.5px;
+}
+.btn-primary { background: linear-gradient(135deg, var(--primary), #157a5e); color: #fff; }
+.btn-gold { background: linear-gradient(135deg, #c8962e, #dca83c); color: #fff; }
+.btn-soft { background: var(--primary-light); color: var(--primary-dark); }
+.btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid var(--border); }
+.btn-danger { background: var(--danger-light); color: var(--danger); }
+.btn-danger-solid { background: var(--danger); color: #fff; }
+.btn-sm { padding: 7px 11px; font-size: 13px; border-radius: 9px; }
+.btn-block { width: 100%; }
+
+/* Topbar */
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  color: #fff; padding: 12px 14px;
+  box-shadow: 0 4px 14px rgba(9, 61, 47, .2);
+}
+.topbar-inner {
+  max-width: 1120px; margin: 0 auto; display: flex;
+  align-items: center; justify-content: space-between; gap: 10px;
+}
+.topbar-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.topbar-brand h1 { margin: 0; font-size: 16.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topbar-brand small { display: block; font-size: 12px; opacity: .88; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topbar-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.icon-btn {
+  background: rgba(255,255,255,.16); color: #fff; border-radius: 10px;
+  padding: 7px 10px; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px;
+}
+.icon-btn:hover { background: rgba(255,255,255,.25); }
+
+/* Desktop Nav */
+.nav-tabs {
+  max-width: 1120px; margin: 12px auto 0; padding: 0 12px;
+  display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+}
+.nav-tabs::-webkit-scrollbar { display: none; }
+.nav-tab {
+  background: var(--surface); color: var(--muted); border: 1.5px solid var(--border);
+  padding: 9px 15px; border-radius: 12px; font-weight: 700; font-size: 14px; white-space: nowrap;
+}
+.nav-tab.active {
+  background: var(--primary); color: #fff; border-color: var(--primary);
+  box-shadow: 0 4px 12px rgba(15,92,71,.22);
+}
+
+/* Main Container */
+.container { max-width: 1120px; margin: 12px auto 90px; padding: 0 12px; }
+
+/* Cards & Grids */
+.card {
+  background: var(--surface); border-radius: var(--radius);
+  padding: 16px; margin-bottom: 14px; border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.card-title {
+  margin: 0 0 12px; font-size: 16px; font-weight: 800; color: var(--primary-dark);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.kpi {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 13px;
+  padding: 13px; box-shadow: var(--shadow); position: relative; overflow: hidden;
+}
+.kpi::before { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 4px; background: var(--primary); }
+.kpi.gold::before { background: var(--gold); }
+.kpi.info::before { background: var(--info); }
+.kpi.danger::before { background: var(--danger); }
+.kpi-label { font-size: 12px; color: var(--muted); font-weight: 700; }
+.kpi-val { font-size: 23px; font-weight: 900; color: var(--primary-dark); margin-top: 2px; }
+.kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.row-wrap { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.row-between { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+
+/* Badges */
+.badge {
+  display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px;
+  border-radius: 999px; font-size: 12px; font-weight: 800; white-space: nowrap;
+}
+.b-r1 { background: #e9eef0; color: #3d525c; }
+.b-r2 { background: #e3f4ec; color: #0e654b; }
+.b-r3 { background: #e5effa; color: #195694; }
+.b-r4 { background: #fef4d6; color: #9c6a07; border: 1px solid #ecc667; }
+.b-ok { background: #e3f4ec; color: #0e654b; }
+.b-off { background: #fdecea; color: #b52d20; }
+.b-warn { background: #fff5d9; color: #8c6200; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 11px; border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; min-width: 540px; font-size: 13.5px; }
+th { background: var(--surface-2); color: var(--primary-dark); font-weight: 800; padding: 10px 9px; text-align: right; border-bottom: 1.5px solid var(--border); white-space: nowrap; }
+td { padding: 9px; border-bottom: 1px solid #ebf1ee; vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #f8fbf9; }
+
+/* Alerts & Toast */
+.alert {
+  padding: 11px 14px; border-radius: 12px; margin-bottom: 12px; font-size: 13.5px; font-weight: 700;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+}
+.alert-warn { background: #fff4d6; color: #7c5400; border: 1px solid #f0cf78; }
+.alert-err { background: var(--danger-light); color: var(--danger); border: 1px solid #f2b7b1; }
+.alert-ok { background: var(--primary-light); color: var(--primary-dark); border: 1px solid #b5dccd; }
+
+#toast {
+  position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: #102a22; color: #fff; padding: 11px 18px; border-radius: 12px;
+  font-size: 14px; font-weight: 700; z-index: 200; opacity: 0; pointer-events: none;
+  transition: opacity .2s, transform .2s; box-shadow: 0 10px 25px rgba(0,0,0,.28); max-width: 92vw; text-align: center;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* Modal */
+.modal-bg {
+  position: fixed; inset: 0; background: rgba(7, 25, 19, .58); z-index: 120;
+  display: flex; align-items: center; justify-content: center; padding: 14px;
+}
+.modal {
+  background: #fff; width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto;
+  border-radius: 18px; padding: 20px; box-shadow: 0 20px 50px rgba(0,0,0,.32);
+}
+.modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+.modal-head h3 { margin: 0; font-size: 17px; color: var(--primary-dark); }
+.close-x { background: var(--surface-2); color: var(--text); width: 32px; height: 32px; border-radius: 9px; font-size: 18px; font-weight: 800; }
+
+/* 40-day grid in Student Card */
+.days-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; margin-top: 10px; }
+.day-cell {
+  border-radius: 8px; padding: 5px 2px; text-align: center; font-size: 11px; font-weight: 800;
+  background: #f1f5f3; color: #80938b; border: 1px solid #e1eae5;
+}
+.day-cell.early { background: #d5f4e6; color: #0b5d44; border-color: #7bd4b1; }
+.day-cell.ontime { background: #e6f2ff; color: #165999; border-color: #97c4f2; }
+.day-cell.absent { background: #fde8e6; color: #b52b1e; border-color: #f3aba4; }
+
+/* Progress bar */
+.prog { height: 10px; background: #e5eeea; border-radius: 99px; overflow: hidden; margin: 6px 0; }
+.prog > div { height: 100%; background: linear-gradient(90deg, var(--primary), var(--gold)); border-radius: 99px; transition: width .3s; }
+
+/* Charts */
+.chart-box { width: 100%; overflow-x: auto; }
+.bar-row { margin-bottom: 9px; }
+.bar-meta { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; margin-bottom: 3px; gap: 8px; }
+.bar-track { height: 11px; background: #eaf1ee; border-radius: 99px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--primary), #22a07c); }
+.bar-fill.gold { background: linear-gradient(90deg, #c8962e, #e5b74c); }
+
+/* Footer */
+.app-footer {
+  text-align: center; padding: 14px 12px 24px; color: var(--muted);
+  font-size: 12.5px; font-weight: 700; border-top: 1px solid var(--border);
+  margin-top: 24px;
+}
+.login-footer {
+  color: rgba(255,255,255,.85); text-align: center; font-size: 12.5px;
+  font-weight: 700; margin-top: 18px;
+}
+
+/* Loading spinner */
+.spin {
+  display: inline-block; width: 16px; height: 16px; border: 2.5px solid rgba(255,255,255,.35);
+  border-top-color: #fff; border-radius: 50%; animation: sp .7s linear infinite;
+}
+@keyframes sp { to { transform: rotate(360deg); } }
+
+@media print {
+  body * { visibility: hidden; }
+  #printArea, #printArea * { visibility: visible; }
+  #printArea { position: fixed; inset: 0; background: #fff; padding: 20px; width: 100%; max-width: none; box-shadow: none; }
+  .no-print { display: none !important; }
+}
+
+
+/* Attendance Student Cards for fast mobile tapping */
+.att-item {
+  background: #fff; border: 1.5px solid var(--border); border-radius: 13px;
+  padding: 12px; margin-bottom: 10px; transition: border-color .15s;
+}
+.att-item.st-early { border-right: 5px solid #0f7d5d; background: #f8fdfb; }
+.att-item.st-ontime { border-right: 5px solid #1e6fa8; background: #f7fbff; }
+.att-item.st-absent { border-right: 5px solid #c0392b; background: #fffafa; }
+.att-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 9px; }
+.att-name { font-weight: 800; font-size: 15px; color: var(--primary-dark); }
+.att-school { font-size: 12px; color: var(--muted); }
+.att-pts { font-size: 12.5px; font-weight: 800; background: var(--gold-light); color: #8c6006; padding: 3px 9px; border-radius: 99px; white-space: nowrap; }
+
+.fajr-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 9px; }
+.fbtn {
+  padding: 9px 6px; border-radius: 10px; font-size: 13px; font-weight: 800;
+  background: var(--surface-2); color: var(--muted); border: 1.5px solid transparent;
+}
+.fbtn.active-early { background: #0f7d5d; color: #fff; border-color: #0b5d44; }
+.fbtn.active-ontime { background: #1e6fa8; color: #fff; border-color: #155380; }
+.fbtn.active-absent { background: #c0392b; color: #fff; border-color: #96281b; }
+
+.extras-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding-top: 7px; border-top: 1px dashed #e1ebe6; }
+.prayers-grp { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.prayers-grp span { font-size: 12px; color: var(--muted); font-weight: 700; margin-left: 3px; }
+.pbtn {
+  width: 30px; height: 30px; border-radius: 8px; font-size: 13px; font-weight: 800;
+  background: #edf3f0; color: var(--text);
+}
+.pbtn.on { background: var(--primary); color: #fff; }
+
+.quran-grp { display: flex; align-items: center; gap: 5px; }
+.quran-grp span { font-size: 12px; color: var(--muted); font-weight: 700; }
+.qbtn { width: 30px; height: 30px; border-radius: 8px; background: var(--gold-light); color: #7a5200; font-size: 17px; font-weight: 900; }
+.qval { min-width: 28px; text-align: center; font-weight: 900; font-size: 15px; color: var(--primary-dark); }
+
+/* Sticky Sync Bar */
+.sync-bar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
+  background: rgba(255,255,255,.97); border-top: 2px solid var(--border);
+  padding: 10px 14px; box-shadow: 0 -6px 20px rgba(0,0,0,.1);
+}
+.sync-inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+
+/* Day pills */
+.day-pills { display: flex; gap: 6px; overflow-x: auto; padding: 4px 0 6px; scrollbar-width: none; }
+.day-pills::-webkit-scrollbar { display: none; }
+.dpill {
+  min-width: 46px; padding: 7px 9px; border-radius: 10px; background: var(--surface-2);
+  color: var(--primary-dark); font-weight: 800; font-size: 13px; text-align: center; position: relative;
+}
+.dpill.active { background: var(--primary); color: #fff; }
+.dpill.dirty::after {
+  content: ""; position: absolute; top: 4px; left: 4px; width: 7px; height: 7px;
+  border-radius: 50%; background: var(--gold);
+}
+
+  </style>
+</head>
+<body>
+
+<!-- LOGIN VIEW -->
+<div id="loginView" class="login-wrap">
+  <div class="login-card">
+    <div class="brand-badge">
+      <svg width="38" height="38" viewBox="0 0 24 24" fill="none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="#f5d27a"/></svg>
+    </div>
+    <h1 class="login-title" id="loginCampName">حملة فرسان الفجر</h1>
+    <p class="login-sub">بوابة مشرفي المساجد لتفقد الطلاب ومتابعة المسابقة</p>
+
+    <div id="loginErr" class="alert alert-err hidden"></div>
+
+    <div class="field">
+      <label>ابحث عن مسجدك</label>
+      <input id="mosqueFilterInput" class="input" type="text" placeholder="اكتب جزءاً من اسم المسجد للتصفية..." oninput="filterMosqueOptions()" />
+    </div>
+    <div class="field">
+      <label>اختر المسجد</label>
+      <select id="mosqueSelect" class="input">
+        <option value="">جاري تحميل قائمة المساجد...</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>رمز الدخول الخاص بالمسجد (PIN)</label>
+      <input id="pinInput" class="input" type="password" inputmode="numeric" placeholder="أدخل رمز الدخول..." onkeydown="if(event.key==='Enter') doLogin()" />
+    </div>
+    <button id="loginBtn" class="btn btn-primary btn-block" onclick="doLogin()">دخول إلى المسجد</button>
+    <div class="row-between" style="margin-top:12px">
+      <button class="btn btn-soft btn-sm" onclick="loadBootstrap()">🔄 تحديث قائمة المساجد</button>
+      <button class="btn btn-outline btn-sm" onclick="openAboutModal()">ℹ️ عن التطبيق</button>
+    </div>
+  </div>
+  <div class="login-footer">جميع الحقوق محفوظة © 2026 — التصميم والتطوير: أحمد شيت | Design by Ahmad Sheet</div>
+</div>
+
+<!-- MAIN APP VIEW -->
+<div id="appView" class="hidden">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-brand">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" style="flex-shrink:0"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="#f5d27a"/></svg>
+        <div style="min-width:0">
+          <h1 id="hdrMosque">المسجد</h1>
+          <small id="hdrSub">حملة فرسان الفجر</small>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" onclick="refreshFromCloud()" title="تحديث البيانات">🔄</button>
+        <button class="icon-btn" onclick="openAboutModal()" title="عن التطبيق">ℹ️</button>
+        <button class="icon-btn" onclick="logout()">خروج</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-tabs">
+    <button class="nav-tab active" data-tab="att" onclick="switchTab('att')">📋 التفقد اليومي</button>
+    <button class="nav-tab" data-tab="students" onclick="switchTab('students')">👥 الطلاب (<span id="tabStdCount">0</span>)</button>
+    <button class="nav-tab" data-tab="stats" onclick="switchTab('stats')">🏆 الإحصائيات والرسوم</button>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: DAILY ATTENDANCE -->
+    <section id="tab-att">
+      <div class="card">
+        <div class="row-between" style="margin-bottom:8px">
+          <div style="font-weight:800;color:var(--primary-dark)">اختر الأسبوع واليوم (1 – 40)</div>
+          <select id="weekJump" class="input" style="width:auto;padding:6px 10px;font-size:13px" onchange="jumpWeek(this.value)">
+            <option value="1">الأسبوع 1 (1–7)</option>
+            <option value="2">الأسبوع 2 (8–14)</option>
+            <option value="3">الأسبوع 3 (15–21)</option>
+            <option value="4">الأسبوع 4 (22–28)</option>
+            <option value="5">الأسبوع 5 (29–35)</option>
+            <option value="6">الأسبوع 6 (36–40)</option>
+          </select>
+        </div>
+        <div id="dayPills" class="day-pills"></div>
+        <div class="row-between" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border)">
+          <div id="dayQuickStats" style="font-size:13px;font-weight:800;color:var(--primary-dark)"></div>
+          <div class="row-wrap">
+            <button class="btn btn-soft btn-sm" onclick="markAll('early')">الكل م+ (مبكر)</button>
+            <button class="btn btn-outline btn-sm" onclick="markAll('ontime')">الكل م (على الوقت)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="padding:11px 14px">
+        <div class="row-wrap">
+          <input id="attSearch" class="input" style="flex:1;min-width:180px" type="text" placeholder="🔍 ابحث عن طالب بالاسم أو المدرسة..." oninput="renderAttendanceList()" />
+          <select id="attStatusFilter" class="input" style="width:auto" onchange="renderAttendanceList()">
+            <option value="all">جميع الطلاب</option>
+            <option value="unmarked">لم يُتفقد بعد</option>
+            <option value="early">قبل الإقامة (م+)</option>
+            <option value="ontime">على الوقت (م)</option>
+            <option value="absent">غائب (غ)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="attRulesHint" style="font-size:12px;color:var(--muted);font-weight:700;margin:0 4px 10px"></div>
+      <div id="attList"></div>
+    </section>
+
+    <!-- TAB 2: STUDENTS -->
+    <section id="tab-students" class="hidden">
+      <div class="card">
+        <div class="card-title">
+          <span>إضافة طلاب جدد للمسجد</span>
+          <button class="btn btn-gold btn-sm" onclick="openBulkAddModal()">📥 إضافة جماعية سريعة</button>
+        </div>
+        <div class="grid-2" style="gap:10px">
+          <div class="field" style="margin:0">
+            <label>الاسم الثلاثي للطالب</label>
+            <input id="newStdName" class="input" type="text" placeholder="مثال: محمد خالد العلي" />
+          </div>
+          <div class="field" style="margin:0">
+            <label>اسم المدرسة</label>
+            <input id="newStdSchool" class="input" type="text" list="schoolsList" placeholder="مثال: مدرسة النور" />
+            <datalist id="schoolsList"></datalist>
+          </div>
+        </div>
+        <button id="addStdBtn" class="btn btn-primary" style="margin-top:10px" onclick="addSingleStudent()">➕ إضافة الطالب</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>قائمة طلاب المسجد</span>
+          <span id="stdFilterCount" class="badge b-ok">0</span>
+        </div>
+        <div class="row-wrap" style="margin-bottom:12px">
+          <input id="stdSearch" class="input" style="flex:1;min-width:170px" type="text" placeholder="🔍 بحث بالاسم أو المدرسة..." oninput="renderStudentsList()" />
+          <select id="stdSchoolFilter" class="input" style="width:auto" onchange="renderStudentsList()">
+            <option value="">كل المدارس</option>
+          </select>
+          <select id="stdRankFilter" class="input" style="width:auto" onchange="renderStudentsList()">
+            <option value="0">كل الرتب</option>
+            <option value="4">👑 فارس ذهبي</option>
+            <option value="3">🛡️ قائد كتيبة</option>
+            <option value="2">⚔️ فارس مقدام</option>
+            <option value="1">🌙 فارس مبتدئ</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>اسم الطالب</th>
+                <th>المدرسة</th>
+                <th>النقاط والرتبة</th>
+                <th>الحضور / الغياب</th>
+                <th>إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="studentsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: STATS & HONOR BOARD -->
+    <section id="tab-stats" class="hidden">
+      <div class="card">
+        <div class="row-between">
+          <div class="row-wrap">
+            <select id="statsPeriod" class="input" style="width:auto" onchange="renderStats()">
+              <option value="0">📊 كامل الحملة (40 يوماً)</option>
+              <option value="1">الأسبوع 1 (الأيام 1–7)</option>
+              <option value="2">الأسبوع 2 (الأيام 8–14)</option>
+              <option value="3">الأسبوع 3 (الأيام 15–21)</option>
+              <option value="4">الأسبوع 4 (الأيام 22–28)</option>
+              <option value="5">الأسبوع 5 (الأيام 29–35)</option>
+              <option value="6">الأسبوع 6 (الأيام 36–40)</option>
+            </select>
+            <select id="statsSort" class="input" style="width:auto" onchange="renderStats()">
+              <option value="points">الترتيب حسب النقاط (الأعلى للأقل)</option>
+              <option value="present">الترتيب حسب أيام الحضور (الأعلى للأقل)</option>
+            </select>
+          </div>
+          <button class="btn btn-gold btn-sm" onclick="exportMosqueCSV()">📥 تصدير تقرير Excel / CSV</button>
+        </div>
+      </div>
+
+      <div id="statsKpis" class="kpi-grid"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">🏅 أعلى 10 فرسان في المسجد</div>
+          <div id="topBarsChart"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">🎖️ توزيع الرتب في المسجد</div>
+          <div id="ranksChart"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📈 منحنى الحضور اليومي خلال 40 يوماً</div>
+        <div id="trendChart" class="chart-box"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>🏆 لوحة الشرف والترتيب الكامل</span>
+          <small style="font-size:12px;color:var(--muted)">اضغط على اسم أي طالب لعرض بطاقة الفارس</small>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>المركز</th>
+                <th>الطالب</th>
+                <th>المدرسة</th>
+                <th>الرتبة</th>
+                <th>النقاط</th>
+                <th>الحضور (مبكر)</th>
+                <th>الغياب</th>
+                <th>الصلوات / القرآن</th>
+              </tr>
+            </thead>
+            <tbody id="honorTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      جميع الحقوق محفوظة © 2026 — التصميم والتطوير: أحمد شيت | Design by Ahmad Sheet
+    </footer>
+  </main>
+
+  <!-- STICKY SYNC BAR FOR ATTENDANCE -->
+  <div id="syncBar" class="sync-bar">
+    <div class="sync-inner">
+      <div>
+        <div id="syncStatusTxt" style="font-size:13px;font-weight:800;color:var(--primary-dark)">اليوم 1 — متزامن مع السحابة ✓</div>
+        <div style="font-size:11.5px;color:var(--muted)">يتم الحفظ محلياً تلقائياً، واضغط الزر لرفع اليوم كله للسحابة</div>
+      </div>
+      <button id="syncBtn" class="btn btn-primary" onclick="syncCurrentDay()">☁️ حفظ ومزامنة اليوم</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div id="modalBg" class="modal-bg hidden" onclick="if(event.target===this) closeModal()">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="modalTitle"></h3>
+      <button class="close-x" onclick="closeModal()">×</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+
+const SUPABASE_URL = "https://darluziohzftgjouhrba.supabase.co";
+const SUPABASE_KEY = "sb_publishable_ruB64LGQcLseTIm_sDrAsw_Ex78Abiu";
+
+function normalizeDigits(str) {
+  if (str == null) return "";
+  return String(str).trim()
+    .replace(/[٠-٩]/g, d => String.fromCharCode(d.charCodeAt(0) - 1632 + 48))
+    .replace(/[۰-۹]/g, d => String.fromCharCode(d.charCodeAt(0) - 1776 + 48));
+}
+
+function esc(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+async function rpc(fnName, params = {}) {
+  const headers = {
+    "apikey": SUPABASE_KEY,
+    "Content-Type": "application/json",
+    "Accept": "application/json"
+  };
+  if (SUPABASE_KEY.startsWith("eyJ")) {
+    headers["Authorization"] = "Bearer " + SUPABASE_KEY;
+  }
+  const res = await fetch(SUPABASE_URL + "/rest/v1/rpc/" + fnName, {
+    method: "POST",
+    headers,
+    body: JSON.stringify(params)
+  });
+  const txt = await res.text();
+  let data = null;
+  try { data = txt ? JSON.parse(txt) : null; } catch (e) { data = txt; }
+  if (!res.ok) {
+    const msg = (data && (data.message || data.error_description || data.hint || data.details)) || ("خطأ بالاتصال بالسحابة (" + res.status + ")");
+    throw new Error(msg);
+  }
+  return data;
+}
+
+let toastTimer = null;
+function toast(msg) {
+  const el = document.getElementById("toast");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+}
+
+function getRank(pts, cfg) {
+  const r2 = (cfg && cfg.rank2_min) || 50;
+  const r3 = (cfg && cfg.rank3_min) || 120;
+  const r4 = (cfg && cfg.rank4_min) || 200;
+  if (pts >= r4) return { level: 4, name: "فارس ذهبي", icon: "👑", cls: "b-r4", next: null, min: r4 };
+  if (pts >= r3) return { level: 3, name: "قائد كتيبة", icon: "🛡️", cls: "b-r3", next: r4, min: r3 };
+  if (pts >= r2) return { level: 2, name: "فارس مقدام", icon: "⚔️", cls: "b-r2", next: r3, min: r2 };
+  return { level: 1, name: "فارس مبتدئ", icon: "🌙", cls: "b-r1", next: r2, min: 0 };
+}
+
+function calcDayPoints(rec, cfg) {
+  if (!rec) return 0;
+  let p = 0;
+  if (rec.fajr_status === "early") p += Number(cfg.pts_fajr_early || 0);
+  else if (rec.fajr_status === "ontime") p += Number(cfg.pts_fajr_ontime || 0);
+  p += Number(rec.other_prayers || 0) * Number(cfg.pts_other_prayer || 0);
+  p += Number(rec.quran_pages || 0) * Number(cfg.pts_quran_page || 0);
+  return p;
+}
+
+function buildTrendSvg(dailyTrend) {
+  const W = 720, H = 200, padL = 34, padR = 14, padT = 18, padB = 30;
+  const maxV = Math.max(5, ...dailyTrend.map(d => Number(d.present_count || 0)));
+  const bw = (W - padL - padR) / 40;
+  let bars = "";
+  let labels = "";
+  for (let i = 0; i < 40; i++) {
+    const d = dailyTrend[i] || { day_num: i + 1, present_count: 0, early_count: 0 };
+    const x = padL + i * bw + 2;
+    const w = Math.max(4, bw - 4);
+    const hPres = ((d.present_count || 0) / maxV) * (H - padT - padB);
+    const hEarly = ((d.early_count || 0) / maxV) * (H - padT - padB);
+    const yPres = H - padB - hPres;
+    const yEarly = H - padB - hEarly;
+    bars += `<rect x="${x.toFixed(1)}" y="${yPres.toFixed(1)}" width="${w.toFixed(1)}" height="${hPres.toFixed(1)}" rx="3" fill="#2aa37f"><title>اليوم ${d.day_num}: حضور ${d.present_count} (مبكر ${d.early_count})</title></rect>`;
+    if (hEarly > 0) {
+      bars += `<rect x="${x.toFixed(1)}" y="${yEarly.toFixed(1)}" width="${w.toFixed(1)}" height="${hEarly.toFixed(1)}" rx="3" fill="#c8962e"><title>اليوم ${d.day_num}: قبل الإقامة ${d.early_count}</title></rect>`;
+    }
+    if (d.day_num === 1 || d.day_num % 5 === 0 || d.day_num === 40) {
+      labels += `<text x="${(x + w / 2).toFixed(1)}" y="${H - 10}" font-size="10.5" fill="#5a6d65" text-anchor="middle">${d.day_num}</text>`;
+    }
+  }
+  const grid = [0, 0.5, 1].map(f => {
+    const y = H - padB - f * (H - padT - padB);
+    const v = Math.round(maxV * f);
+    return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e4ece8" stroke-dasharray="3 3"/><text x="${padL - 5}" y="${y + 4}" font-size="10" fill="#6b7f77" text-anchor="end">${v}</text>`;
+  }).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;min-width:460px;height:auto;display:block">
+    ${grid}${bars}${labels}
+  </svg>
+  <div class="row-wrap" style="font-size:12px;color:var(--muted);margin-top:4px">
+    <span><b style="color:#2aa37f">■</b> إجمالي الحضور</span>
+    <span><b style="color:#c8962e">■</b> الحضور قبل الإقامة</span>
+  </div>`;
+}
+
+function downloadCSV(filename, headers, rows) {
+  const bom = "\uFEFF";
+  const meta = [
+    ["حملة فرسان الفجر - تقرير رسمي"],
+    ["التصميم والتطوير: أحمد شيت | Design by Ahmad Sheet"],
+    ["تاريخ التصدير: " + new Date().toLocaleString("ar-EG")],
+    []
+  ];
+  const escapeCell = v => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+  const lines = [
+    ...meta.map(r => r.map(escapeCell).join(",")),
+    headers.map(escapeCell).join(","),
+    ...rows.map(r => r.map(escapeCell).join(","))
+  ];
+  const blob = new Blob([bom + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+
+function renderStudentCardHTML(student, attList, cfg) {
+  const rank = getRank(student.total_points || 0, cfg);
+  const pct = rank.next ? Math.min(100, Math.round(((student.total_points - rank.min) / Math.max(1, rank.next - rank.min)) * 100)) : 100;
+  const attMap = {};
+  (attList || []).forEach(a => { attMap[a.day_num] = a; });
+  let grid = "";
+  for (let d = 1; d <= 40; d++) {
+    const a = attMap[d];
+    const cls = a ? a.fajr_status : "";
+    const sym = a ? (a.fajr_status === "early" ? "م+" : a.fajr_status === "ontime" ? "م" : "غ") : "—";
+    grid += `<div class="day-cell ${cls}"><div>${d}</div><div>${sym}</div></div>`;
+  }
+  return `
+    <div id="printArea">
+      <div style="text-align:center;margin-bottom:12px">
+        <div style="font-size:12px;color:var(--muted);font-weight:700">${esc(cfg.campaign_name || "حملة فرسان الفجر")}</div>
+        <h2 style="margin:4px 0;color:var(--primary-dark)">${esc(student.full_name)}</h2>
+        <div style="font-size:13px;color:var(--muted)">
+          🕌 ${esc(student.mosque_name || "")} ${student.school_name ? " • 🏫 " + esc(student.school_name) : ""}
+        </div>
+        <div style="margin-top:8px"><span class="badge ${rank.cls}" style="font-size:14px;padding:5px 14px">${rank.icon} ${rank.name}</span></div>
+      </div>
+      <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr)">
+        <div class="kpi gold"><div class="kpi-label">مجموع النقاط</div><div class="kpi-val">${student.total_points || 0}</div></div>
+        <div class="kpi"><div class="kpi-label">حضور الفجر</div><div class="kpi-val">${student.days_present || 0}</div><div class="kpi-sub">قبل الإقامة: ${student.days_early || 0}</div></div>
+        <div class="kpi danger"><div class="kpi-label">أيام الغياب</div><div class="kpi-val">${student.days_absent || 0}</div><div class="kpi-sub">قرآن: ${student.quran_pages_total || 0} ص</div></div>
+      </div>
+      <div style="margin:10px 0 14px">
+        <div class="row-between" style="font-size:12.5px;font-weight:700">
+          <span>التقدم نحو الرتبة التالية</span>
+          <span>${rank.next ? (student.total_points + " / " + rank.next + " نقطة") : "أعلى رتبة في الحملة 🏆"}</span>
+        </div>
+        <div class="prog"><div style="width:${pct}%"></div></div>
+      </div>
+      <div style="font-size:13px;font-weight:800;color:var(--primary-dark)">سجل الأيام الـ 40 (م+ قبل الإقامة | م على الوقت | غ غائب)</div>
+      <div class="days-grid">${grid}</div>
+      <div style="text-align:center;margin-top:16px;padding-top:10px;border-top:1px solid var(--border);font-size:11.5px;color:var(--muted);font-weight:700">
+        جميع الحقوق محفوظة © 2026 — التصميم والتطوير: أحمد شيت | Design by Ahmad Sheet
+      </div>
+    </div>
+    <div class="row-wrap no-print" style="margin-top:14px;justify-content:flex-end">
+      <button class="btn btn-primary btn-sm" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
+      <button class="btn btn-outline btn-sm" onclick="closeModal()">إغلاق</button>
+    </div>
+  `;
+}
+
+function openAboutModal() {
+  openModal("عن التطبيق وحقوق الملكية", `
+    <div style="text-align:center;padding:8px 0">
+      <div class="brand-badge" style="width:60px;height:60px;margin-bottom:10px">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="#f5d27a"/></svg>
+      </div>
+      <h3 style="margin:0;color:var(--primary-dark)">نظام حملة فرسان الفجر</h3>
+      <p style="font-size:13.5px;color:var(--muted);margin:6px 0 14px">
+        نظام سحابي متكامل لإدارة تفقد طلاب حملة صلاة الفجر لمدة 40 يوماً، مع حساب النقاط والرتب والترقية التلقائية والإحصائيات البيانية.
+      </p>
+      <div class="card" style="background:var(--surface-2);text-align:center;margin-bottom:12px">
+        <div style="font-size:13px;color:var(--muted)">حقوق التصميم والتطوير محفوظة لصالح</div>
+        <div style="font-size:17px;font-weight:900;color:var(--primary-dark);margin-top:3px">أحمد شيت</div>
+        <div style="font-size:13px;font-weight:800;color:var(--gold);letter-spacing:.3px">Design &amp; Development by Ahmad Sheet</div>
+      </div>
+      <div style="font-size:12px;color:var(--muted)">الإصدار السحابي 5.0 © 2026 — جميع الحقوق محفوظة</div>
+    </div>
+    <div class="row-wrap" style="justify-content:center;margin-top:14px">
+      <button class="btn btn-primary btn-sm" onclick="closeModal()">حسناً</button>
+    </div>
+  `);
+}
+
+
+const SESSION_KEY = "fursan_sup_session_v5";
+const DRAFT_PREFIX = "fursan_sup_draft_v5_";
+
+let bootstrapMosques = [];
+let state = {
+  mosque: null,
+  pin: "",
+  settings: { campaign_name: "حملة فرسان الفجر", pts_fajr_early: 2, pts_fajr_ontime: 1, pts_other_prayer: 1, pts_quran_page: 1, rank2_min: 50, rank3_min: 120, rank4_min: 200 },
+  students: [],
+  attMap: {}, // key: student_id + "_" + day_num -> {student_id, day_num, fajr_status, other_prayers, quran_pages}
+  dirtyDays: new Set(),
+  currentDay: 1,
+  currentTab: "att"
+};
+
+function openModal(title, html) {
+  document.getElementById("modalTitle").textContent = title;
+  document.getElementById("modalBody").innerHTML = html;
+  document.getElementById("modalBg").classList.remove("hidden");
+}
+function closeModal() {
+  document.getElementById("modalBg").classList.add("hidden");
+}
+
+async function loadBootstrap() {
+  const sel = document.getElementById("mosqueSelect");
+  sel.innerHTML = `<option value="">جاري الاتصال بالسحابة...</option>`;
+  try {
+    const data = await rpc("get_public_bootstrap");
+    if (data && data.settings && data.settings.campaign_name) {
+      state.settings = data.settings;
+      document.getElementById("loginCampName").textContent = data.settings.campaign_name;
+    }
+    bootstrapMosques = (data && data.mosques) || [];
+    filterMosqueOptions();
+  } catch (err) {
+    sel.innerHTML = `<option value="">تعذر تحميل المساجد — تأكد من الإنترنت</option>`;
+    showLoginErr("تعذر الاتصال بالسحابة: " + err.message);
+  }
+}
+
+function filterMosqueOptions() {
+  const q = (document.getElementById("mosqueFilterInput").value || "").trim().toLowerCase();
+  const sel = document.getElementById("mosqueSelect");
+  const prev = sel.value;
+  const list = bootstrapMosques.filter(m => !q || m.name.toLowerCase().includes(q));
+  if (!bootstrapMosques.length) {
+    sel.innerHTML = `<option value="">لا توجد مساجد مضافة بعد</option>`;
+    return;
+  }
+  if (!list.length) {
+    sel.innerHTML = `<option value="">لا توجد نتائج مطابقة للبحث</option>`;
+    return;
+  }
+  sel.innerHTML = `<option value="">— اختر المسجد (${list.length}) —</option>` +
+    list.map(m => `<option value="${esc(m.id)}">${esc(m.name)}</option>`).join("");
+  if (list.some(m => m.id === prev)) sel.value = prev;
+  else if (list.length === 1) sel.value = list[0].id;
+}
+
+function showLoginErr(msg) {
+  const el = document.getElementById("loginErr");
+  if (!msg) { el.classList.add("hidden"); return; }
+  el.textContent = msg;
+  el.classList.remove("hidden");
+}
+
+async function doLogin(savedMosqueId, savedPin) {
+  const mosqueId = savedMosqueId || document.getElementById("mosqueSelect").value;
+  const pin = normalizeDigits(savedPin || document.getElementById("pinInput").value);
+  showLoginErr("");
+  if (!mosqueId) return showLoginErr("يرجى اختيار المسجد أولاً");
+  if (!pin) return showLoginErr("يرجى إدخال رمز الدخول");
+
+  const btn = document.getElementById("loginBtn");
+  btn.disabled = true;
+  btn.innerHTML = `<span class="spin"></span> جاري الدخول...`;
+  try {
+    const res = await rpc("supervisor_login", { p_mosque_id: mosqueId, p_pin: pin });
+    state.mosque = res.mosque;
+    state.pin = pin;
+    state.settings = res.settings || state.settings;
+    state.students = res.students || [];
+    state.attMap = {};
+    (res.attendance || []).forEach(a => {
+      state.attMap[a.student_id + "_" + a.day_num] = a;
+    });
+    state.dirtyDays = new Set();
+    restoreLocalDrafts();
+    localStorage.setItem(SESSION_KEY, JSON.stringify({ mosqueId, pin }));
+
+    document.getElementById("loginView").classList.add("hidden");
+    document.getElementById("appView").classList.remove("hidden");
+    document.getElementById("hdrMosque").textContent = "🕌 " + state.mosque.name;
+    document.getElementById("hdrSub").textContent = (state.settings.campaign_name || "حملة فرسان الفجر") + (state.mosque.supervisor_name ? " • المشرف: " + state.mosque.supervisor_name : "");
+
+    renderAll();
+    if (state.dirtyDays.size > 0) {
+      toast("تم استعادة مسودات تفقد محفوظة محلياً لم تُرفع بعد");
+    }
+  } catch (err) {
+    localStorage.removeItem(SESSION_KEY);
+    showLoginErr(err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "دخول إلى المسجد";
+  }
+}
+
+function logout() {
+  if (state.dirtyDays.size > 0 && !confirm("لديك تعديلات تفقد لم تُرفع للسحابة بعد. هل تريد الخروج؟")) return;
+  localStorage.removeItem(SESSION_KEY);
+  state.mosque = null;
+  state.pin = "";
+  document.getElementById("pinInput").value = "";
+  document.getElementById("appView").classList.add("hidden");
+  document.getElementById("loginView").classList.remove("hidden");
+  loadBootstrap();
+}
+
+async function refreshFromCloud() {
+  if (state.dirtyDays.size > 0 && !confirm("تحديث البيانات سيجلب أحدث نسخة من السحابة وقد يمسح المسودات غير المرفوعة. متابعة؟")) return;
+  try {
+    toast("جاري التحديث من السحابة...");
+    const res = await rpc("supervisor_login", { p_mosque_id: state.mosque.id, p_pin: state.pin });
+    state.settings = res.settings || state.settings;
+    state.students = res.students || [];
+    state.attMap = {};
+    (res.attendance || []).forEach(a => { state.attMap[a.student_id + "_" + a.day_num] = a; });
+    state.dirtyDays.clear();
+    clearLocalDrafts();
+    renderAll();
+    toast("تم تحديث البيانات بنجاح ✓");
+  } catch (err) {
+    toast("فشل التحديث: " + err.message);
+  }
+}
+
+// Local offline draft cache
+function saveLocalDrafts() {
+  if (!state.mosque) return;
+  const payload = { days: Array.from(state.dirtyDays), records: {} };
+  state.dirtyDays.forEach(d => {
+    payload.records[d] = state.students.map(s => {
+      const a = state.attMap[s.id + "_" + d];
+      return a ? a : { student_id: s.id, day_num: d, fajr_status: "", other_prayers: 0, quran_pages: 0 };
+    });
+  });
+  localStorage.setItem(DRAFT_PREFIX + state.mosque.id, JSON.stringify(payload));
+}
+
+function restoreLocalDrafts() {
+  if (!state.mosque) return;
+  try {
+    const raw = localStorage.getItem(DRAFT_PREFIX + state.mosque.id);
+    if (!raw) return;
+    const data = JSON.parse(raw);
+    (data.days || []).forEach(d => {
+      state.dirtyDays.add(Number(d));
+      (data.records[d] || []).forEach(r => {
+        const k = r.student_id + "_" + d;
+        if (r.fajr_status) state.attMap[k] = r;
+        else delete state.attMap[k];
+      });
+    });
+  } catch (e) {}
+}
+
+function clearLocalDrafts() {
+  if (!state.mosque) return;
+  localStorage.removeItem(DRAFT_PREFIX + state.mosque.id);
+}
+
+function switchTab(tab) {
+  state.currentTab = tab;
+  document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  ["att", "students", "stats"].forEach(t => document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab));
+  document.getElementById("syncBar").classList.toggle("hidden", tab !== "att");
+  if (tab === "stats") renderStats();
+  if (tab === "students") renderStudentsList();
+  if (tab === "att") renderAttendanceList();
+}
+
+function renderAll() {
+  document.getElementById("tabStdCount").textContent = state.students.length;
+  renderDayPills();
+  renderRulesHint();
+  renderAttendanceList();
+  populateSchoolFilters();
+  renderStudentsList();
+  updateSyncBar();
+}
+
+function renderRulesHint() {
+  const c = state.settings;
+  document.getElementById("attRulesHint").textContent =
+    `📌 نظام النقاط المعتمد: قبل الإقامة (${c.pts_fajr_early}) • على الوقت (${c.pts_fajr_ontime}) • كل صلاة أخرى (${c.pts_other_prayer}) • كل صفحة قرآن (${c.pts_quran_page})`;
+}
+
+function jumpWeek(w) {
+  const day = (Number(w) - 1) * 7 + 1;
+  selectDay(day);
+}
+
+function selectDay(d) {
+  state.currentDay = d;
+  const w = Math.min(6, Math.ceil(d / 7));
+  document.getElementById("weekJump").value = String(w);
+  renderDayPills();
+  renderAttendanceList();
+  updateSyncBar();
+}
+
+function renderDayPills() {
+  const w = Math.min(6, Math.ceil(state.currentDay / 7));
+  const start = (w - 1) * 7 + 1;
+  const end = Math.min(40, w * 7);
+  let html = "";
+  for (let d = start; d <= end; d++) {
+    const cls = (d === state.currentDay ? "active " : "") + (state.dirtyDays.has(d) ? "dirty" : "");
+    html += `<button class="dpill ${cls}" onclick="selectDay(${d})">يوم ${d}</button>`;
+  }
+  document.getElementById("dayPills").innerHTML = html;
+}
+
+function getRec(sid, day) {
+  return state.attMap[sid + "_" + day] || null;
+}
+
+function setFajr(sid, status) {
+  const d = state.currentDay;
+  const k = sid + "_" + d;
+  const cur = state.attMap[k];
+  if (cur && cur.fajr_status === status) {
+    delete state.attMap[k];
+  } else {
+    state.attMap[k] = {
+      student_id: sid,
+      day_num: d,
+      fajr_status: status,
+      other_prayers: cur ? Number(cur.other_prayers || 0) : 0,
+      quran_pages: cur ? Number(cur.quran_pages || 0) : 0
+    };
+  }
+  state.dirtyDays.add(d);
+  saveLocalDrafts();
+  renderDayPills();
+  renderAttendanceList();
+  updateSyncBar();
+}
+
+function setOtherPrayers(sid, count) {
+  const d = state.currentDay;
+  const k = sid + "_" + d;
+  const cur = state.attMap[k] || { student_id: sid, day_num: d, fajr_status: "ontime", other_prayers: 0, quran_pages: 0 };
+  cur.other_prayers = count;
+  state.attMap[k] = cur;
+  state.dirtyDays.add(d);
+  saveLocalDrafts();
+  renderDayPills();
+  renderAttendanceList();
+  updateSyncBar();
+}
+
+function changeQuran(sid, delta) {
+  const d = state.currentDay;
+  const k = sid + "_" + d;
+  const cur = state.attMap[k] || { student_id: sid, day_num: d, fajr_status: "ontime", other_prayers: 0, quran_pages: 0 };
+  cur.quran_pages = Math.max(0, Number(cur.quran_pages || 0) + delta);
+  state.attMap[k] = cur;
+  state.dirtyDays.add(d);
+  saveLocalDrafts();
+  renderDayPills();
+  renderAttendanceList();
+  updateSyncBar();
+}
+
+function markAll(status) {
+  if (!state.students.length) return toast("أضف طلاباً أولاً من تبويبة الطلاب");
+  const d = state.currentDay;
+  state.students.forEach(s => {
+    const k = s.id + "_" + d;
+    const cur = state.attMap[k];
+    state.attMap[k] = {
+      student_id: s.id,
+      day_num: d,
+      fajr_status: status,
+      other_prayers: cur ? Number(cur.other_prayers || 0) : 0,
+      quran_pages: cur ? Number(cur.quran_pages || 0) : 0
+    };
+  });
+  state.dirtyDays.add(d);
+  saveLocalDrafts();
+  renderDayPills();
+  renderAttendanceList();
+  updateSyncBar();
+  toast("تم التحديد الجماعي — اضغط «حفظ ومزامنة اليوم» للرفع للسحابة");
+}
+
+function updateSyncBar() {
+  const d = state.currentDay;
+  const isDirty = state.dirtyDays.has(d);
+  const totalDirty = state.dirtyDays.size;
+  const txt = document.getElementById("syncStatusTxt");
+  const btn = document.getElementById("syncBtn");
+  if (isDirty) {
+    txt.innerHTML = `<span style="color:#a36a00">● اليوم ${d} به تعديلات غير مرفوعة</span>` + (totalDirty > 1 ? ` (إجمالي ${totalDirty} أيام)` : "");
+    btn.className = "btn btn-gold";
+    btn.textContent = "☁️ حفظ ومزامنة اليوم " + d;
+  } else if (totalDirty > 0) {
+    txt.innerHTML = `<span style="color:#a36a00">اليوم ${d} متزامن • لديك ${totalDirty} أيام أخرى بانتظار الرفع</span>`;
+    btn.className = "btn btn-primary";
+    btn.textContent = "☁️ مزامنة الكل (" + totalDirty + ")";
+  } else {
+    txt.innerHTML = `<span style="color:var(--primary)">✓ اليوم ${d} متزامن مع السحابة</span>`;
+    btn.className = "btn btn-primary";
+    btn.textContent = "☁️ حفظ ومزامنة اليوم";
+  }
+}
+
+async function syncCurrentDay() {
+  if (!state.students.length) return toast("لا يوجد طلاب للمزامنة");
+  const daysToSync = state.dirtyDays.size > 0 ? Array.from(state.dirtyDays).sort((a, b) => a - b) : [state.currentDay];
+  const btn = document.getElementById("syncBtn");
+  btn.disabled = true;
+  btn.innerHTML = `<span class="spin"></span> جاري الرفع...`;
+  try {
+    for (const day of daysToSync) {
+      const records = state.students.map(s => {
+        const a = state.attMap[s.id + "_" + day];
+        return a ? {
+          student_id: s.id,
+          fajr_status: a.fajr_status,
+          other_prayers: Number(a.other_prayers || 0),
+          quran_pages: Number(a.quran_pages || 0)
+        } : {
+          student_id: s.id,
+          fajr_status: "",
+          other_prayers: 0,
+          quran_pages: 0
+        };
+      });
+      const res = await rpc("supervisor_sync_day", {
+        p_mosque_id: state.mosque.id,
+        p_pin: state.pin,
+        p_day_num: day,
+        p_records: records
+      });
+      if (res && res.students) state.students = res.students;
+      state.dirtyDays.delete(day);
+    }
+    clearLocalDrafts();
+    renderAll();
+    toast("تم رفع ومزامنة التفقد بنجاح مع الإدارة ☁️✓");
+  } catch (err) {
+    toast("تعذر الرفع (البيانات محفوظة محلياً بأمان): " + err.message);
+  } finally {
+    btn.disabled = false;
+    updateSyncBar();
+  }
+}
+
+function renderAttendanceList() {
+  const d = state.currentDay;
+  const q = (document.getElementById("attSearch").value || "").trim().toLowerCase();
+  const stFilter = document.getElementById("attStatusFilter").value;
+
+  let cEarly = 0, cOntime = 0, cAbsent = 0;
+  state.students.forEach(s => {
+    const a = getRec(s.id, d);
+    if (!a) return;
+    if (a.fajr_status === "early") cEarly++;
+    else if (a.fajr_status === "ontime") cOntime++;
+    else if (a.fajr_status === "absent") cAbsent++;
+  });
+  document.getElementById("dayQuickStats").textContent =
+    `اليوم ${d}: حضور ${cEarly + cOntime} (مبكر ${cEarly}) • غياب ${cAbsent} • لم يُسجل ${state.students.length - cEarly - cOntime - cAbsent}`;
+
+  const list = state.students.filter(s => {
+    const matchQ = !q || s.full_name.toLowerCase().includes(q) || (s.school_name || "").toLowerCase().includes(q);
+    if (!matchQ) return false;
+    const a = getRec(s.id, d);
+    if (stFilter === "all") return true;
+    if (stFilter === "unmarked") return !a;
+    return a && a.fajr_status === stFilter;
+  });
+
+  const box = document.getElementById("attList");
+  if (!state.students.length) {
+    box.innerHTML = `<div class="card" style="text-align:center;padding:30px">
+      <div style="font-size:34px;margin-bottom:8px">👥</div>
+      <div style="font-weight:800;margin-bottom:8px">لم تتم إضافة طلاب لهذا المسجد بعد</div>
+      <button class="btn btn-primary btn-sm" onclick="switchTab('students')">➕ اذهب لإضافة الطلاب</button>
+    </div>`;
+    return;
+  }
+  if (!list.length) {
+    box.innerHTML = `<div class="card" style="text-align:center;color:var(--muted)">لا يوجد طلاب مطابقون للفلتر الحالي</div>`;
+    return;
+  }
+
+  box.innerHTML = list.map(s => {
+    const a = getRec(s.id, d);
+    const fs = a ? a.fajr_status : "";
+    const op = a ? Number(a.other_prayers || 0) : 0;
+    const qp = a ? Number(a.quran_pages || 0) : 0;
+    const pts = calcDayPoints(a, state.settings);
+    const cardCls = fs ? ("st-" + fs) : "";
+    const prayerBtns = [0,1,2,3,4,5].map(n =>
+      `<button class="pbtn ${op === n && a ? "on" : ""}" onclick="setOtherPrayers('${s.id}', ${n})">${n}</button>`
+    ).join("");
+    return `<div class="att-item ${cardCls}">
+      <div class="att-head">
+        <div>
+          <div class="att-name">${esc(s.full_name)}</div>
+          <div class="att-school">${s.school_name ? "🏫 " + esc(s.school_name) : "بدون مدرسة محددة"} • إجمالي النقاط: <b>${s.total_points || 0}</b></div>
+        </div>
+        <div class="att-pts">+${pts} نقطة اليوم</div>
+      </div>
+      <div class="fajr-btns">
+        <button class="fbtn ${fs === 'early' ? 'active-early' : ''}" onclick="setFajr('${s.id}','early')">م+ قبل الإقامة</button>
+        <button class="fbtn ${fs === 'ontime' ? 'active-ontime' : ''}" onclick="setFajr('${s.id}','ontime')">م على الوقت</button>
+        <button class="fbtn ${fs === 'absent' ? 'active-absent' : ''}" onclick="setFajr('${s.id}','absent')">غ غائب</button>
+      </div>
+      <div class="extras-row">
+        <div class="prayers-grp"><span>باقي الصلوات:</span>${prayerBtns}</div>
+        <div class="quran-grp">
+          <span>صفحات قرآن:</span>
+          <button class="qbtn" onclick="changeQuran('${s.id}', -1)">−</button>
+          <span class="qval">${qp}</span>
+          <button class="qbtn" onclick="changeQuran('${s.id}', 1)">+</button>
+        </div>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+// STUDENTS MANAGEMENT
+function populateSchoolFilters() {
+  const schools = Array.from(new Set(state.students.map(s => (s.school_name || "").trim()).filter(Boolean))).sort();
+  document.getElementById("schoolsList").innerHTML = schools.map(sc => `<option value="${esc(sc)}">`).join("");
+  const sel = document.getElementById("stdSchoolFilter");
+  const prev = sel.value;
+  sel.innerHTML = `<option value="">كل المدارس (${schools.length})</option>` + schools.map(sc => `<option value="${esc(sc)}">${esc(sc)}</option>`).join("");
+  if (schools.includes(prev)) sel.value = prev;
+}
+
+async function addSingleStudent() {
+  const nameEl = document.getElementById("newStdName");
+  const schoolEl = document.getElementById("newStdSchool");
+  const full_name = nameEl.value.trim();
+  const school_name = schoolEl.value.trim();
+  if (!full_name) return toast("يرجى إدخال اسم الطالب");
+  const btn = document.getElementById("addStdBtn");
+  btn.disabled = true;
+  try {
+    const inserted = await rpc("supervisor_add_students", {
+      p_mosque_id: state.mosque.id,
+      p_pin: state.pin,
+      p_students: [{ full_name, school_name }]
+    });
+    if (Array.isArray(inserted)) state.students.push(...inserted);
+    state.students.sort((a, b) => a.full_name.localeCompare(b.full_name, "ar"));
+    nameEl.value = "";
+    renderAll();
+    toast("تمت إضافة الطالب بنجاح ✓");
+  } catch (err) {
+    toast("خطأ: " + err.message);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function openBulkAddModal() {
+  openModal("إضافة جماعية سريعة للطلاب", `
+    <p style="font-size:13px;color:var(--muted);margin-top:0">
+      اكتب كل طالب في سطر مستقل. يمكنك كتابة اسم المدرسة بعد شرطة (-) أو تركها فارغة:<br/>
+      <b>مثال:</b><br/>أحمد خالد العلي - مدرسة النور<br/>عمر سعيد الحسن - مدرسة الفتح
+    </p>
+    <div class="field">
+      <label>قائمة الأسماء</label>
+      <textarea id="bulkTxt" class="input" rows="8" placeholder="الاسم الثلاثي - اسم المدرسة"></textarea>
+    </div>
+    <div class="field">
+      <label>أو مدرسة افتراضية لكل الأسماء أعلاه (اختياري)</label>
+      <input id="bulkDefSchool" class="input" type="text" placeholder="تُستخدم إذا لم تُكتب مدرسة بجانب الاسم" />
+    </div>
+    <button id="bulkBtn" class="btn btn-primary btn-block" onclick="submitBulkAdd()">➕ إضافة القائمة للسحابة</button>
+  `);
+}
+
+async function submitBulkAdd() {
+  const lines = (document.getElementById("bulkTxt").value || "").split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  const defSchool = (document.getElementById("bulkDefSchool").value || "").trim();
+  if (!lines.length) return toast("أدخل اسماً واحداً على الأقل");
+  const arr = lines.map(line => {
+    const parts = line.split(/[-–—|،,]/);
+    const full_name = (parts[0] || "").trim();
+    const school_name = parts.length > 1 ? parts.slice(1).join(" ").trim() : defSchool;
+    return { full_name, school_name };
+  }).filter(x => x.full_name);
+
+  const btn = document.getElementById("bulkBtn");
+  btn.disabled = true;
+  btn.textContent = "جاري الإضافة...";
+  try {
+    const inserted = await rpc("supervisor_add_students", {
+      p_mosque_id: state.mosque.id,
+      p_pin: state.pin,
+      p_students: arr
+    });
+    if (Array.isArray(inserted)) state.students.push(...inserted);
+    state.students.sort((a, b) => a.full_name.localeCompare(b.full_name, "ar"));
+    closeModal();
+    renderAll();
+    toast("تمت إضافة " + (inserted ? inserted.length : arr.length) + " طالب بنجاح ✓");
+  } catch (err) {
+    toast("خطأ: " + err.message);
+    btn.disabled = false;
+    btn.textContent = "➕ إضافة القائمة للسحابة";
+  }
+}
+
+function openEditStudent(sid) {
+  const s = state.students.find(x => x.id === sid);
+  if (!s) return;
+  openModal("تعديل بيانات الطالب", `
+    <div class="field"><label>الاسم الثلاثي</label><input id="edName" class="input" value="${esc(s.full_name)}" /></div>
+    <div class="field"><label>اسم المدرسة</label><input id="edSchool" class="input" value="${esc(s.school_name || '')}" list="schoolsList" /></div>
+    <button class="btn btn-primary btn-block" onclick="saveEditStudent('${s.id}')">حفظ التعديلات</button>
+  `);
+}
+
+async function saveEditStudent(sid) {
+  const full_name = document.getElementById("edName").value.trim();
+  const school_name = document.getElementById("edSchool").value.trim();
+  if (!full_name) return toast("الاسم مطلوب");
+  try {
+    const updated = await rpc("supervisor_update_student", {
+      p_mosque_id: state.mosque.id, p_pin: state.pin, p_student_id: sid, p_full_name: full_name, p_school_name: school_name
+    });
+    const idx = state.students.findIndex(x => x.id === sid);
+    if (idx >= 0) state.students[idx] = updated;
+    closeModal();
+    renderAll();
+    toast("تم التعديل بنجاح ✓");
+  } catch (err) { toast("خطأ: " + err.message); }
+}
+
+async function deleteStudent(sid) {
+  const s = state.students.find(x => x.id === sid);
+  if (!s || !confirm("هل أنت متأكد من حذف الطالب «" + s.full_name + "» وجميع سجلات حضوره؟")) return;
+  try {
+    await rpc("supervisor_delete_student", { p_mosque_id: state.mosque.id, p_pin: state.pin, p_student_id: sid });
+    state.students = state.students.filter(x => x.id !== sid);
+    Object.keys(state.attMap).forEach(k => { if (k.startsWith(sid + "_")) delete state.attMap[k]; });
+    renderAll();
+    toast("تم حذف الطالب");
+  } catch (err) { toast("خطأ: " + err.message); }
+}
+
+function openStudentCard(sid) {
+  const s = state.students.find(x => x.id === sid);
+  if (!s) return;
+  const attList = [];
+  for (let d = 1; d <= 40; d++) {
+    const a = getRec(sid, d);
+    if (a) attList.push(a);
+  }
+  const sWithMosque = Object.assign({}, s, { mosque_name: state.mosque.name });
+  openModal("بطاقة الفارس", renderStudentCardHTML(sWithMosque, attList, state.settings));
+}
+
+function renderStudentsList() {
+  const q = (document.getElementById("stdSearch").value || "").trim().toLowerCase();
+  const sc = document.getElementById("stdSchoolFilter").value;
+  const rk = Number(document.getElementById("stdRankFilter").value || 0);
+  const list = state.students.filter(s => {
+    if (q && !s.full_name.toLowerCase().includes(q) && !(s.school_name || "").toLowerCase().includes(q)) return false;
+    if (sc && (s.school_name || "").trim() !== sc) return false;
+    if (rk && getRank(s.total_points || 0, state.settings).level !== rk) return false;
+    return true;
+  });
+  document.getElementById("stdFilterCount").textContent = list.length + " طالب";
+  const tb = document.getElementById("studentsTbody");
+  if (!list.length) {
+    tb.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:20px">لا يوجد طلاب</td></tr>`;
+    return;
+  }
+  tb.innerHTML = list.map((s, i) => {
+    const rank = getRank(s.total_points || 0, state.settings);
+    return `<tr>
+      <td>${i + 1}</td>
+      <td><a href="javascript:void(0)" onclick="openStudentCard('${s.id}')" style="font-weight:800;color:var(--primary-dark);text-decoration:none">${esc(s.full_name)}</a></td>
+      <td>${esc(s.school_name || "—")}</td>
+      <td><b>${s.total_points || 0}</b> <span class="badge ${rank.cls}">${rank.icon} ${rank.name}</span></td>
+      <td><span style="color:var(--primary);font-weight:800">${s.days_present || 0}</span> / <span style="color:var(--danger)">${s.days_absent || 0}</span></td>
+      <td style="white-space:nowrap">
+        <button class="btn btn-soft btn-sm" onclick="openStudentCard('${s.id}')">🪪</button>
+        <button class="btn btn-outline btn-sm" onclick="openEditStudent('${s.id}')">✏️</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteStudent('${s.id}')">🗑️</button>
+      </td>
+    </tr>`;
+  }).join("");
+}
+
+// STATS & CHARTS (COMPUTED LOCALLY FROM FULL MOSQUE DATA)
+function computeMosquePeriodStats(weekNum) {
+  const dStart = weekNum > 0 ? (weekNum - 1) * 7 + 1 : 1;
+  const dEnd = weekNum > 0 ? Math.min(40, weekNum * 7) : 40;
+  return state.students.map(s => {
+    let pts = 0, present = 0, early = 0, absent = 0, prayers = 0, quran = 0;
+    for (let d = dStart; d <= dEnd; d++) {
+      const a = getRec(s.id, d);
+      if (!a) continue;
+      if (a.fajr_status === "early") { early++; present++; }
+      else if (a.fajr_status === "ontime") { present++; }
+      else if (a.fajr_status === "absent") { absent++; }
+      prayers += Number(a.other_prayers || 0);
+      quran += Number(a.quran_pages || 0);
+      pts += calcDayPoints(a, state.settings);
+    }
+    return {
+      id: s.id, full_name: s.full_name, school_name: s.school_name || "",
+      overall_points: s.total_points || 0,
+      period_points: pts, days_present: present, days_early: early, days_absent: absent,
+      other_prayers_total: prayers, quran_pages_total: quran
+    };
+  });
+}
+
+function renderStats() {
+  const weekNum = Number(document.getElementById("statsPeriod").value || 0);
+  const sortBy = document.getElementById("statsSort").value;
+  const rows = computeMosquePeriodStats(weekNum);
+  rows.sort((a, b) => sortBy === "present"
+    ? (b.days_present - a.days_present || b.period_points - a.period_points)
+    : (b.period_points - a.period_points || b.days_present - a.days_present)
+  );
+
+  const totalPts = rows.reduce((acc, r) => acc + r.period_points, 0);
+  const totalPres = rows.reduce((acc, r) => acc + r.days_present, 0);
+  const totalAbs = rows.reduce((acc, r) => acc + r.days_absent, 0);
+  const top = rows[0];
+  const lowest = rows.length ? [...rows].sort((a, b) => a.days_present - b.days_present || b.days_absent - a.days_absent)[0] : null;
+
+  document.getElementById("statsKpis").innerHTML = `
+    <div class="kpi"><div class="kpi-label">عدد الطلاب</div><div class="kpi-val">${rows.length}</div><div class="kpi-sub">مجموع الحضور: ${totalPres}</div></div>
+    <div class="kpi gold"><div class="kpi-label">إجمالي النقاط</div><div class="kpi-val">${totalPts}</div><div class="kpi-sub">المتوسط: ${rows.length ? (totalPts / rows.length).toFixed(1) : 0}</div></div>
+    <div class="kpi info"><div class="kpi-label">الأكثر التزاماً</div><div class="kpi-val" style="font-size:16px">${top ? esc(top.full_name) : "—"}</div><div class="kpi-sub">${top ? (top.period_points + " نقطة • " + top.days_present + " حضور") : ""}</div></div>
+    <div class="kpi danger"><div class="kpi-label">الأقل حضوراً</div><div class="kpi-val" style="font-size:16px">${lowest ? esc(lowest.full_name) : "—"}</div><div class="kpi-sub">${lowest ? (lowest.days_present + " حضور • " + lowest.days_absent + " غياب") : ""}</div></div>
+  `;
+
+  // Top 10 bars
+  const top10 = rows.slice(0, 10);
+  const maxVal = Math.max(1, ...top10.map(r => sortBy === "present" ? r.days_present : r.period_points));
+  document.getElementById("topBarsChart").innerHTML = top10.length ? top10.map((r, i) => {
+    const v = sortBy === "present" ? r.days_present : r.period_points;
+    const pct = Math.round((v / maxVal) * 100);
+    return `<div class="bar-row">
+      <div class="bar-meta"><span>${i + 1}. ${esc(r.full_name)}</span><span>${v} ${sortBy === "present" ? "يوم" : "نقطة"}</span></div>
+      <div class="bar-track"><div class="bar-fill ${i < 3 ? 'gold' : ''}" style="width:${pct}%"></div></div>
+    </div>`;
+  }).join("") : `<div style="color:var(--muted);font-size:13px">لا توجد بيانات بعد</div>`;
+
+  // Ranks distribution (overall ranks)
+  const rc = [0, 0, 0, 0];
+  state.students.forEach(s => { rc[getRank(s.total_points || 0, state.settings).level - 1]++; });
+  const rankLabels = [
+    { n: "👑 فارس ذهبي", c: rc[3], col: "#c8962e" },
+    { n: "🛡️ قائد كتيبة", c: rc[2], col: "#1e6fa8" },
+    { n: "⚔️ فارس مقدام", c: rc[1], col: "#0f7d5d" },
+    { n: "🌙 فارس مبتدئ", c: rc[0], col: "#6b7f77" }
+  ];
+  const totS = Math.max(1, state.students.length);
+  document.getElementById("ranksChart").innerHTML = rankLabels.map(item => {
+    const pct = Math.round((item.c / totS) * 100);
+    return `<div class="bar-row">
+      <div class="bar-meta"><span>${item.n}</span><span>${item.c} طالب (${pct}%)</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${item.col}"></div></div>
+    </div>`;
+  }).join("");
+
+  // 40-day trend
+  const dailyTrend = [];
+  for (let d = 1; d <= 40; d++) {
+    let p = 0, e = 0;
+    state.students.forEach(s => {
+      const a = getRec(s.id, d);
+      if (!a) return;
+      if (a.fajr_status === "early") { e++; p++; }
+      else if (a.fajr_status === "ontime") { p++; }
+    });
+    dailyTrend.push({ day_num: d, present_count: p, early_count: e });
+  }
+  document.getElementById("trendChart").innerHTML = buildTrendSvg(dailyTrend);
+
+  // Honor table
+  const medals = ["🥇", "🥈", "🥉"];
+  document.getElementById("honorTbody").innerHTML = rows.length ? rows.map((r, i) => {
+    const rank = getRank(r.overall_points, state.settings);
+    return `<tr>
+      <td><b>${medals[i] || (i + 1)}</b></td>
+      <td><a href="javascript:void(0)" onclick="openStudentCard('${r.id}')" style="font-weight:800;color:var(--primary-dark);text-decoration:none">${esc(r.full_name)}</a></td>
+      <td>${esc(r.school_name || "—")}</td>
+      <td><span class="badge ${rank.cls}">${rank.icon} ${rank.name}</span></td>
+      <td><b>${r.period_points}</b></td>
+      <td><b style="color:var(--primary)">${r.days_present}</b> <small>(${r.days_early})</small></td>
+      <td style="color:var(--danger);font-weight:700">${r.days_absent}</td>
+      <td>${r.other_prayers_total} صلاة / ${r.quran_pages_total} ص</td>
+    </tr>`;
+  }).join("") : `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:20px">لا توجد بيانات</td></tr>`;
+}
+
+function exportMosqueCSV() {
+  const weekNum = Number(document.getElementById("statsPeriod").value || 0);
+  const rows = computeMosquePeriodStats(weekNum).sort((a, b) => b.period_points - a.period_points || b.days_present - a.days_present);
+  const headers = ["المركز", "الاسم الثلاثي", "المسجد", "المدرسة", "الرتبة", "النقاط", "أيام الحضور", "قبل الإقامة", "أيام الغياب", "باقي الصلوات", "صفحات القرآن"];
+  const dataRows = rows.map((r, i) => [
+    i + 1, r.full_name, state.mosque.name, r.school_name, getRank(r.overall_points, state.settings).name,
+    r.period_points, r.days_present, r.days_early, r.days_absent, r.other_prayers_total, r.quran_pages_total
+  ]);
+  const suffix = weekNum > 0 ? ("_week" + weekNum) : "_40days";
+  downloadCSV("fursan_" + state.mosque.name.replace(/\s+/g, "_") + suffix + ".csv", headers, dataRows);
+  toast("تم تنزيل التقرير بنجاح ✓");
+}
+
+// INIT
+(async function init() {
+  await loadBootstrap();
+  try {
+    const saved = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+    if (saved && saved.mosqueId && saved.pin) {
+      await doLogin(saved.mosqueId, saved.pin);
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
